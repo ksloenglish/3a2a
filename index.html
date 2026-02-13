@@ -1,0 +1,1513 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta name="x-poe-datastore-behavior" content="local_only">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Oxford 3000 A2 Revision Exercise (1-490)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        /* Contemporary Gradient - Richer Purple to Soft Blue */
+        --bg-gradient: linear-gradient(135deg, #d8b4fe 0%, #a78bfa 50%, #818cf8 100%);
+        
+        /* Glass Effect */
+        --glass-bg: rgba(255, 255, 255, 0.90);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        
+        /* Colors */
+        --primary-accent: #7c3aed; /* Violet 600 */
+        --primary-hover: #6d28d9; /* Violet 700 */
+        --text-main: #1e293b; /* Slate 800 */
+        --text-muted: #64748b; /* Slate 500 */
+        --correct-color: #059669; /* Emerald 600 */
+        --incorrect-color: #e11d48; /* Rose 600 */
+        --shadow-color: rgba(124, 58, 237, 0.2);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--bg-gradient);
+        /* Add a subtle pattern overlay for texture */
+        background-image: var(--bg-gradient), radial-gradient(#ffffff 1px, transparent 1px);
+        background-size: 100% 100%, 20px 20px;
+        background-attachment: fixed;
+        color: var(--text-main);
+        margin: 0;
+        padding: 20px; 
+        display: flex;
+        justify-content: center;
+        align-items: center; /* Centers vertically on desktop */
+        min-height: 100vh;
+        line-height: 1.5;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #c4b5fd;
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #a855f7;
+    }
+
+    .app-container {
+        width: 100%;
+        max-width: 850px;
+        background-color: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: 0 25px 50px -12px var(--shadow-color);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin: auto; 
+    }
+
+    /* Decorative element */
+    .app-container::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 60%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    header {
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    header h1 {
+        color: var(--primary-accent);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin: 0;
+        font-weight: 600;
+        opacity: 0.9;
+    }
+
+    header h2 {
+        font-size: 1.8rem;
+        margin: 5px 0;
+        font-weight: 700;
+        background: linear-gradient(to right, #7c3aed, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* Screens */
+    #start-screen, #quiz-screen, #end-screen {
+        display: none;
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    #start-screen h3 {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        font-weight: 500;
+        color: var(--text-main);
+    }
+
+    .question-count-options {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+        background: linear-gradient(135deg, var(--primary-accent), var(--primary-hover));
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.3);
+        font-family: inherit;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.5);
+        filter: brightness(1.1);
+    }
+
+    .btn:active {
+        transform: translateY(0);
+    }
+
+    /* Quiz Header */
+    #quiz-screen .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        background: rgba(241, 245, 249, 0.6);
+        padding: 10px 15px;
+        border-radius: 12px;
+        gap: 10px;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    #question-counter, #score-counter {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    #score-counter {
+        color: var(--primary-accent);
+    }
+
+    #return-btn {
+        background: white;
+        border: 1px solid #cbd5e1;
+        color: var(--text-muted);
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        white-space: nowrap;
+    }
+    #return-btn:hover {
+        background: #f8fafc;
+        color: var(--text-main);
+        border-color: #94a3b8;
+        transform: none;
+    }
+
+    /* Question Area */
+    #question-text {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin: 20px 0;
+        min-height: 60px;
+        font-weight: 400;
+        color: var(--text-main);
+    }
+
+    .blank {
+        display: inline-block;
+        width: 120px;
+        border-bottom: 2px solid var(--primary-accent);
+        margin: 0 6px;
+        vertical-align: -5px;
+    }
+
+    /* Options Grid */
+    #options-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    /* UPDATED OPTION BUTTON STYLES - VIBRANT GRADIENT */
+    .option-btn {
+        width: 100%;
+        /* Vibrant Purple/Violet Gradient */
+        background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+        
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        
+        padding: 14px 16px;
+        border-radius: 14px;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: inherit;
+        position: relative;
+        overflow: hidden;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+        background: linear-gradient(135deg, #b794f4 0%, #8b5cf6 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px -5px rgba(124, 58, 237, 0.4);
+        border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .option-btn.correct {
+        background: linear-gradient(135deg, #34d399 0%, #059669 100%); /* Emerald Gradient */
+        border-color: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .option-btn.incorrect {
+        background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); /* Rose Gradient */
+        border-color: rgba(255, 255, 255, 0.5);
+        color: white;
+        opacity: 0.9;
+    }
+
+    .option-btn:disabled {
+        cursor: default;
+        transform: none !important;
+    }
+
+    /* Feedback Area */
+    #feedback-container {
+        min-height: 50px;
+        margin-top: 15px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(241, 245, 249, 0.5);
+        border-radius: 12px;
+        padding: 8px;
+    }
+
+    #next-btn {
+        margin-top: 15px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* End Screen */
+    #end-screen h2 {
+        font-size: 1.8rem;
+        color: var(--text-main);
+    }
+
+    #final-score {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(to bottom right, var(--primary-accent), #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 5px 0;
+        line-height: 1;
+    }
+
+    #end-comment {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    /* Revision List */
+    #revision-container {
+        margin-top: 30px;
+        text-align: left;
+        max-height: 350px;
+        overflow-y: auto;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        padding: 20px 10px 10px 10px;
+    }
+
+    #revision-container h3 {
+        margin-top: 0;
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    #revision-list .revision-item {
+        background-color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-left: 4px solid var(--primary-accent);
+        transition: background-color 0.2s;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        border: 1px solid #f1f5f9;
+    }
+
+    #revision-list .revision-item:hover {
+        background-color: #f8fafc;
+    }
+
+    #revision-list .revision-item p {
+        margin: 0 0 6px 0;
+        line-height: 1.4;
+    }
+
+    #revision-list .revision-item .word-info {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--primary-accent);
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+    }
+
+    #revision-list .revision-item .word-info span {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 400;
+    }
+
+    #revision-list .revision-item .sentence-info {
+        color: var(--text-main);
+        font-style: italic;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    #revision-list .revision-item .sentence-info strong {
+        color: var(--correct-color);
+        font-style: normal;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: rgba(5, 150, 105, 0.4);
+        text-underline-offset: 4px;
+    }
+
+    footer {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    /* Tablet and Mobile Responsiveness - UPDATED */
+    @media (max-width: 1366px) {
+        body {
+            align-items: flex-start; 
+            padding: 20px;
+            padding-top: max(30px, env(safe-area-inset-top)); 
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+        }
+        
+        .app-container {
+            padding: 20px;
+            border-radius: 20px; 
+            min-height: auto; 
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(255, 255, 255, 0.92);
+            margin: 0 auto 20px auto;
+        }
+
+        /* Compact Header */
+        header {
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+        header h1 {
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+        }
+        header h2 {
+            font-size: 1.4rem;
+            margin: 2px 0;
+        }
+        header p {
+            font-size: 0.85rem;
+        }
+        
+        /* Compact Quiz Header */
+        #quiz-screen .quiz-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 5px 10px;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+        }
+
+        #question-counter {
+            grid-column: 1;
+            grid-row: 1;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        #score-counter {
+            grid-column: 2;
+            grid-row: 1;
+            text-align: right;
+            font-size: 0.8rem;
+        }
+
+        #return-btn {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100%;
+            margin-top: 2px;
+            padding: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* Compact Question Text */
+        #question-text {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin: 0 0 15px 0;
+            min-height: auto;
+            flex-grow: 0;
+        }
+        
+        .blank {
+            width: 80px;
+            border-bottom-width: 1px;
+        }
+        
+        /* Compact Options Grid */
+        #options-container {
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .option-btn {
+            padding: 12px;
+            font-size: 0.95rem;
+            border-radius: 10px;
+        }
+        
+        /* Compact Feedback & Footer */
+        #feedback-container {
+            min-height: 40px;
+            margin-top: 10px;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+
+        #next-btn {
+            margin-top: 10px;
+            padding: 10px;
+        }
+
+        .question-count-options .btn {
+            padding: 10px 20px;
+            flex: 1 1 30%;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 10px;
+            font-size: 0.7rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>K S Lo English</h1>
+        <h2>Oxford 3000 A2<br>Revision Exercise</h2>
+        <p>Words 1 (ability) – 490 (least)</p>
+    </header>
+
+    <main>
+        <div id="start-screen">
+            <h3>How many questions would you like to attempt?</h3>
+            <div class="question-count-options">
+                <button class="btn" onclick="startGame(10)">10</button>
+                <button class="btn" onclick="startGame(20)">20</button>
+                <button class="btn" onclick="startGame(30)">30</button>
+                <button class="btn" onclick="startGame(40)">40</button>
+                <button class="btn" onclick="startGame(50)">50</button>
+                <button class="btn" onclick="startGame(100)">100</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen">
+            <div class="quiz-header">
+                <div id="question-counter"></div>
+                <div id="score-counter"></div>
+                <button id="return-btn" class="btn">Return to Title</button>
+            </div>
+            <p id="question-text"></p>
+            <div id="options-container"></div>
+            <div id="feedback-container"></div>
+            <button id="next-btn" class="btn" style="display: none;">Next Question</button>
+        </div>
+
+        <div id="end-screen">
+            <h2>Quiz Complete!</h2>
+            <p>You scored:</p>
+            <div id="final-score"></div>
+            <p id="end-comment"></p>
+            <button id="restart-btn" class="btn">Start Again</button>
+            <div id="revision-container" style="display: none;">
+                <h3>Review Your Answers</h3>
+                <div id="revision-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © <span id="copyright-year"></span> K S Lo English. All Rights Reserved.
+    </footer>
+</div>
+
+<script>
+    // Data from CSV (1-490)
+    const rawData = [
+{id: 1, w: "ability", p: "n", d: "（體力或智力方面的）能力；才能，才智", s: "She has a natural ability to learn new languages quickly."},
+{id: 2, w: "able", p: "adj", d: "能夠做某事", s: "Will she be able to cope with the work?"},
+{id: 3, w: "abroad", p: "adv", d: "在國外；到國外", s: "She plans to study abroad next year in Canada."},
+{id: 4, w: "accept", p: "v", d: "接受；收受；領受", s: "Do you accept credit cards for payment at this store?"},
+{id: 5, w: "accident", p: "n", d: "意外；不測；事故", s: "Josh had an accident and spilled water all over his work."},
+{id: 6, w: "according to", p: "prep", d: "據…所說；按…所記載", s: "According to Sarah they're not getting on very well at the moment."},
+{id: 7, w: "achieve", p: "v", d: "（尤指經過努力）完成；達到；實現", s: "He had finally achieved great success in his chosen field."},
+{id: 8, w: "act", p: "v", d: "做事；採取行動", s: "Engineers acted quickly to repair the damaged pipes."},
+{id: 9, w: "active", p: "adj", d: "忙於…的", s: "It is important to stay physically and mentally active."},
+{id: 10, w: "actually", p: "adv", d: "實際上；事實上；的確", s: "I didn't actually see her - I just heard her voice."},
+{id: 11, w: "adult", p: "adj", d: "發育成熟的；成年的", s: "An adult elephant can weigh over six thousand kilograms."},
+{id: 12, w: "advantage", p: "n", d: "有利條件，有利因素；優勢；好處", s: "Booking tickets in advance gives you the advantage of better seats."},
+{id: 13, w: "adventure", p: "n", d: "冒險，歷險；奇遇；刺激", s: "She had some exciting adventures in Egypt."},
+{id: 14, w: "advertise", p: "v", d: "（尤指為了推銷某物）登廣告，做廣告，宣傳；公佈；徵聘", s: "We advertised our car in the local newspaper."},
+{id: 15, w: "advertisement", p: "n", d: "廣告；啟事", s: "She saw a newspaper advertisement for a new apartment."},
+{id: 16, w: "advertising", p: "n", d: "廣告（業）", s: "Fiona works in the creative advertising industry in London."},
+{id: 17, w: "affect", p: "v", d: "影響；侵襲；感染；打動", s: "Both buildings were badly affected by the fire."},
+{id: 18, w: "after", p: "conj", d: "在…之後", s: "Three months after they moved out, the house was still empty."},
+{id: 19, w: "after", p: "adv", d: "以後，後來；向後；在後面", s: "Hilary got here at midday and Nick arrived soon after."},
+{id: 20, w: "against", p: "prep", d: "反對；與…相反", s: "She spoke against the decision to close the college."},
+{id: 21, w: "ah", p: "exclam", d: "（表示理解、愉快、痛苦、驚奇或注意到某事物）啊", s: "Ah, I see what you mean now that you explained it."},
+{id: 22, w: "airline", p: "n", d: "航空公司", s: "What airline did you fly with?"},
+{id: 23, w: "alive", p: "adj", d: "活（著）的；在世的", s: "He must be 90 if he's still alive."},
+{id: 24, w: "all", p: "adv", d: "完全地", s: "The cake was all eaten last night."},
+{id: 25, w: "all right", p: "adj/adv", d: "（在某種程度上）令人滿意的，尚可的，還算可以的", s: "I wouldn't say she's rich, but she's doing all right."},
+{id: 26, w: "allow", p: "v", d: "使有可能；允許，准許；容許", s: "Do you think Dad will allow you to go to Jamie's party?"},
+{id: 27, w: "almost", p: "adv", d: "幾乎，差不多，差一點，將近", s: "She is almost thirty years old and is a successful lawyer."},
+{id: 28, w: "alone", p: "adj/adv", d: "單獨（的），獨自（的）；孤獨的（地），無伴的（地）", s: "He likes being alone in the house."},
+{id: 29, w: "along", p: "prep", d: "沿著，順著，循著", s: "They enjoyed a romantic walk along the beautiful beach."},
+{id: 30, w: "along", p: "adv", d: "向前", s: "We were just walking along, chatting."},
+{id: 31, w: "already", p: "adv", d: "已經，早已", s: "I asked him to come to the exhibition but he'd already."},
+{id: 32, w: "alternative", p: "n", d: "（尤指不同於平常事物的）可供選擇的事物；可供選擇的解決辦法", s: "Herbal tea is a healthy alternative to drinking coffee."},
+{id: 33, w: "although", p: "conj", d: "雖然，儘管", s: "She walked home by herself, although she knew that it was dangerous."},
+{id: 34, w: "among", p: "prep", d: "在…中；為…所環繞", s: "I saw a few familiar faces among the crowd."},
+{id: 35, w: "amount", p: "n", d: "（尤指不可數事物的）數量；數額；量；總數", s: "They didn't deliver the right amount of sand."},
+{id: 36, w: "ancient", p: "adj", d: "古代的；古老的；年代久遠的", s: "The museum has many artifacts from ancient civilizations."},
+{id: 37, w: "ankle", p: "n", d: "踝關節；踝", s: "I fell over and badly twisted my ankle yesterday."},
+{id: 38, w: "any", p: "adv", d: "根本；絲毫，略，稍", s: "I don't feel any better after taking the medicine."},
+{id: 39, w: "any more", p: "adv", d: "（不）再", s: "I don't do yoga any more."},
+{id: 40, w: "anybody", p: "pron", d: "（用於疑問句和否定句中）有人，任何人；隨便哪個人", s: "Is there anybody who can help me?"},
+{id: 41, w: "anyway", p: "adv", d: "不管怎樣；無論如何；仍然", s: "Of course I don't mind taking you home - I'm going."},
+{id: 42, w: "anywhere", p: "adv", d: "在（或去）任何地方；隨便哪個地方", s: "You won't find a better plumber anywhere in England."},
+{id: 43, w: "anywhere", p: "pron", d: "（尤用於疑問句或否定句中）某個地方，任何地方", s: "Is there anywhere in particular you wanted to go to eat tonight?"},
+{id: 44, w: "app", p: "n", d: "應用程式（application的縮寫）", s: "You can run an app on your PC to find files quickly."},
+{id: 45, w: "appear", p: "v", d: "出現；呈現；顯現", s: "He suddenly appeared in the doorway."},
+{id: 46, w: "appearance", p: "n", d: "外表，外觀；外貌；樣子", s: "He is a middle-aged man of smart and clean appearance."},
+{id: 47, w: "apply", p: "v", d: "（尤指透過書面或表格形式）申請，請求", s: "By the time I saw the job ad, it was late."},
+{id: 48, w: "architect", p: "n", d: "建築師", s: "The house was designed by architect Louis Kahn."},
+{id: 49, w: "architecture", p: "n", d: "建築學；建築術", s: "He decided to study architecture at the local university."},
+{id: 50, w: "argue", p: "v", d: "爭論；爭吵；爭辯", s: "The children are always arguing over their various toys."},
+{id: 51, w: "argument", p: "n", d: "爭論；爭吵；爭辯；爭執", s: "The siblings had a long argument about which movie to watch."},
+{id: 52, w: "army", p: "n", d: "陸上作戰部隊；陸軍部隊", s: "Both the armies suffered heavy losses in the battle."},
+{id: 53, w: "arrange", p: "v", d: "安排；準備；籌劃", s: "I need to arrange my work to get a few days off."},
+{id: 54, w: "arrangement", p: "n", d: "安排；籌劃；準備（工作）", s: "They'd made all the arrangements for the party."},
+{id: 55, w: "as", p: "adv", d: "（用於比較）像…（一樣），和…（一樣）", s: "She'll soon be as tall as her mother."},
+{id: 56, w: "as", p: "conj", d: "當…時；在…的同時；隨著", s: "I saw him as I was coming into the building."},
+{id: 57, w: "asleep", p: "adj", d: "睡著的", s: "The baby was sound asleep in her crib all night long."},
+{id: 58, w: "assistant", p: "n", d: "助手；幫手；助理", s: "She works as an office assistant for a large law firm."},
+{id: 59, w: "assistant", p: "adj", d: "助理的", s: "He was promoted to the assistant manager of the sales department."},
+{id: 60, w: "athlete", p: "n", d: "（尤指參加有組織的賽事的）運動員；健兒，擅長運動的人", s: "He became a professional athlete at the age of 16."},
+{id: 61, w: "attack", p: "n", d: "襲擊；攻擊；進攻", s: "The politician condemned the violent attack on the peaceful protesters."},
+{id: 62, w: "attack", p: "v", d: "襲擊；毆打；攻擊；進攻", s: "He was attacked and seriously injured by a gang of youths."},
+{id: 63, w: "attend", p: "v", d: "出席，參加；到場", s: "Over two hundred people attended the funeral."},
+{id: 64, w: "attention", p: "n", d: "注意，留心；考慮；關心", s: "The teacher asked for the students' attention during the important lesson."},
+{id: 65, w: "attention", p: "exclam", d: "注意，留心", s: "Attention, please! Your attention is needed at the front desk now."},
+{id: 66, w: "attractive", p: "adj", d: "漂亮的；悅耳的；有魅力的；誘人的", s: "The city has a very attractive and modern new library building."},
+{id: 67, w: "audience", p: "n", d: "觀眾；聽眾；讀者", s: "She lectures to audiences all over the world."},
+{id: 68, w: "author", p: "n", d: "作者，作家；著者", s: "He is the author of two books on French history."},
+{id: 69, w: "available", p: "adj", d: "可獲得的；可用的", s: "Is this dress available in a larger size?"},
+{id: 70, w: "average", p: "adj", d: "平均的", s: "The average cost of a new car has risen this year."},
+{id: 71, w: "average", p: "n", d: "平均數；平均", s: "The average of our test scores was higher than we expected."},
+{id: 72, w: "avoid", p: "v", d: "避免；防止", s: "I try to avoid going shopping on very busy Saturdays."},
+{id: 73, w: "award", p: "n", d: "獎；獎項；獎金；獎品", s: "They have authorized awards of £900 to each of the victims."},
+{id: 74, w: "awful", p: "adj", d: "極壞的；惡劣的；糟糕的；令人極不愉快的", s: "He suffered awful injuries in the crash."},
+{id: 75, w: "back", p: "adj", d: "後面的，後部的，背部的", s: "She left the house by the back door."},
+{id: 76, w: "background", p: "n", d: "出身背景；學歷；經歷", s: "The school has students from many different cultural backgrounds."},
+{id: 77, w: "badly", p: "adv", d: "壞，差；不可接受的；拙劣地", s: "The event was really badly organized."},
+{id: 78, w: "bar", p: "n", d: "酒吧；酒吧的吧台", s: "They noticed him going into the hotel bar."},
+{id: 79, w: "baseball", p: "n", d: "棒球（運動）", s: "Jake never played baseball like the other kids."},
+{id: 80, w: "based", p: "adj", d: "以…為基礎", s: "The film is based on a short story by Thomas Mann."},
+{id: 81, w: "basketball", p: "n", d: "籃球；籃球運動", s: "He is the best basketball player on the entire team."},
+{id: 82, w: "bean", p: "n", d: "豆；豆莢；菜豆；豆科植物", s: "We are having delicious green beans for dinner tonight."},
+{id: 83, w: "bear", p: "n", d: "熊", s: "We saw a large brown bear in the woods yesterday."},
+{id: 84, w: "beat", p: "v", d: "打敗，戰勝", s: "Simon always beats me at tennis."},
+{id: 85, w: "beef", p: "n", d: "牛肉", s: "The spaghetti sauce is made with fresh minced beef."},
+{id: 86, w: "before", p: "conj", d: "在…之前；以前", s: "You should always wash your hands before you eat a meal."},
+{id: 87, w: "before", p: "adv", d: "在…之前；以前；從前", s: "He said he had never seen her before."},
+{id: 88, w: "behave", p: "v", d: "（以某種方式）行事，表現", s: "She always behaves well when her aunts come to visit."},
+{id: 89, w: "behaviour", p: "n", d: "行為，舉止", s: "Her behaviour at school is often very bad and rude."},
+{id: 90, w: "belong", p: "v", d: "應在…（地方）", s: "This table belongs in the sitting room."},
+{id: 91, w: "belt", p: "n", d: "腰帶", s: "She fastened her belt tightly around her waist."},
+{id: 92, w: "benefit", p: "n", d: "利益，好處；優勢", s: "The discovery of oil brought many benefits to the town."},
+{id: 93, w: "best", p: "adv", d: "最；最好地；最高程度地", s: "Which evening would suit you best for the party?"},
+{id: 94, w: "best", p: "n", d: "最好的人（或事物）", s: "My tastes are simple - I only like the best."},
+{id: 95, w: "better", p: "adv", d: "更好地；較好地", s: "The next time he took the test, he was better prepared."},
+{id: 96, w: "between", p: "adv", d: "（空間上）在…中間，在…之間", s: "There were two houses with a narrow path in between."},
+{id: 97, w: "billion", p: "number", d: "十億", s: "The population of China is over one billion people now."},
+{id: 98, w: "bin", p: "n", d: "垃圾箱", s: "Please make sure you put your trash in the litter bin."},
+{id: 99, w: "biology", p: "n", d: "生物學", s: "She is studying human biology at the university this semester."},
+{id: 100, w: "birth", p: "n", d: "出生", s: "The baby’s birth was a very happy and exciting event."},
+{id: 101, w: "biscuit", p: "n", d: "餅乾；薄薄的小甜餅", s: "I enjoy eating chocolate biscuits with a cup of tea."},
+{id: 102, w: "bit", p: "n", d: "小塊；少許，少量", s: "Would you like a bit of chocolate?"},
+{id: 103, w: "blank", p: "adj", d: "空白的，無字的；空著的", s: "The teacher gave each student a blank sheet of paper."},
+{id: 104, w: "blank", p: "n", d: "（文檔或表格的）空白處；空格", s: "Fill in the blanks on this form."},
+{id: 105, w: "blood", p: "n", d: "血，血液", s: "He lost a lot of blood in the accident."},
+{id: 106, w: "blow", p: "v", d: "吹；吹動；被吹走", s: "The wind was blowing harder every minute."},
+{id: 107, w: "board", p: "n", d: "（有特定用途的）薄木板；板；牌子", s: "Cut the vegetables on a chopping board."},
+{id: 108, w: "boil", p: "v", d: "（使）沸騰，煮沸，燒開", s: "Liquid nitrogen boils at a very low temperature."},
+{id: 109, w: "bone", p: "n", d: "骨，骨頭", s: "The child was so thin that you could see her bones."},
+{id: 110, w: "book", p: "v", d: "預訂；預約", s: "I've booked us two tickets to see the new movie."},
+{id: 111, w: "borrow", p: "v", d: "借，借入", s: "I had to borrow a pen from the invigilator."},
+{id: 112, w: "boss", p: "n", d: "老闆；上司；頭兒", s: "She was the boss of a large international company."},
+{id: 113, w: "bottom", p: "n", d: "底，底部；底層", s: "He stood at the bottom of the stairs and called to me."},
+{id: 114, w: "bottom", p: "adj", d: "最下面的；最後的；最遠的", s: "She gently bit her bottom lip while she was thinking."},
+{id: 115, w: "bowl", p: "n", d: "碗；缽", s: "He ate a large bowl of soup for his lunch."},
+{id: 116, w: "brain", p: "n", d: "腦，大腦", s: "Doctors tried desperately to reduce the swelling in her brain."},
+{id: 117, w: "bridge", p: "n", d: "橋", s: "We drove over the bridge to get to the other side."},
+{id: 118, w: "bright", p: "adj", d: "光明的，明亮的", s: "The bright sunshine warmed our faces as we walked."},
+{id: 119, w: "brilliant", p: "adj", d: "頗有才氣的，聰穎的；技藝高超的", s: "What a brilliant idea for a new product!"},
+{id: 120, w: "broken", p: "adj", d: "損壞的，破損的；出了毛病的", s: "He attacked the man with a broken bottle."},
+{id: 121, w: "brush", p: "v", d: "刷；刷淨；刷平順", s: "When did he last brush his teeth, she wondered."},
+{id: 122, w: "brush", p: "n", d: "刷子；畫筆", s: "I can't find my brush, but I still have my comb."},
+{id: 123, w: "burn", p: "v", d: "著火；燒著；燃燒", s: "The wood was wet and would not burn."},
+{id: 124, w: "businessman", p: "n", d: "（尤指公司高層的）商界人士；實業家", s: "He was a successful businessman before becoming a writer."},
+{id: 125, w: "button", p: "n", d: "鈕扣，扣子", s: "I did up the buttons on my warm winter blouse."},
+{id: 126, w: "camp", p: "n", d: "營地；宿營地", s: "We set up our camp by the beautiful blue lakeside."},
+{id: 127, w: "camp", p: "v", d: "紮營；露營，宿營", s: "We camped on one of the lower slopes of the mountain."},
+{id: 128, w: "camping", p: "n", d: "露營度假，野營度假", s: "We used to go camping in Spain when I was a child."},
+{id: 129, w: "can", p: "n", d: "罐", s: "She opened a can of soup to heat up for her dinner."},
+{id: 130, w: "care", p: "n", d: "保護；照顧；照料", s: "The standard of care at our local hospital is excellent."},
+{id: 131, w: "care", p: "v", d: "在乎，關心，介意", s: "She's never cared very much about her appearance."},
+{id: 132, w: "careful", p: "adj", d: "仔細的；小心的；認真的", s: "You must be very careful with the fragile glasses."},
+{id: 133, w: "carefully", p: "adv", d: "小心地；仔細地；認真地", s: "She carefully folded the letter and put it in her pocket."},
+{id: 134, w: "carpet", p: "n", d: "地毯；地毯織物", s: "We've just had a new carpet fitted in our bedroom."},
+{id: 135, w: "cartoon", p: "n", d: "（尤指報刊中與政治有關的）漫畫，諷刺畫", s: "The newspaper published a funny political cartoon about the election."},
+{id: 136, w: "case", p: "n", d: "具體情況；實例", s: "Over a hundred people were injured, in several cases seriously."},
+{id: 137, w: "cash", p: "n", d: "現金；現款", s: "Do you have any cash on you?"},
+{id: 138, w: "castle", p: "n", d: "城堡；堡壘", s: "The ancient medieval castle stood on top of the hill."},
+{id: 139, w: "catch", p: "v", d: "抓住，接住", s: "I managed to catch the glass before it hit the ground."},
+{id: 140, w: "cause", p: "n", d: "（尤指不好的事情發生的）原因，起因", s: "The police are still trying to establish the cause of the fire."},
+{id: 141, w: "cause", p: "v", d: "使（不好的事情）發生；造成，導致", s: "The difficult driving conditions caused several accidents."},
+{id: 142, w: "celebrate", p: "v", d: "慶祝，慶賀；祝賀", s: "We always celebrate our wedding anniversary by going out to dinner."},
+{id: 143, w: "celebrity", p: "n", d: "（尤指娛樂界的）名人，明星；名流", s: "The famous celebrity chef has his own cooking television show."},
+{id: 144, w: "certain", p: "adj", d: "肯定的，無疑的；有把握的；確定的", s: "Are you absolutely certain that you gave them the right number?"},
+{id: 145, w: "certainly", p: "adv", d: "（用於肯定的答覆或強調）當然，毫無疑問，確實，肯定", s: "She certainly had a friend called Mark, but I don't know him."},
+{id: 146, w: "chance", p: "n", d: "機遇；機會；時機", s: "I didn't get a chance to speak to her about the plan."},
+{id: 147, w: "character", p: "n", d: "（電影、戲劇或故事中的）人物，角色", s: "The film revolves around three main characters."},
+{id: 148, w: "charity", p: "n", d: "慈善事業；慈善組織，慈善機構", s: "She does a lot of work for charity."},
+{id: 149, w: "chat", p: "v", d: "閒談，聊天，閒聊", s: "She spends hours on the phone chatting to her friends."},
+{id: 150, w: "chat", p: "n", d: "閒談，聊天，閒聊", s: "Why don't you give me a call and we'll have a chat?"},
+{id: 151, w: "check", p: "n", d: "檢查；核查，核對", s: "Always check your car's oil, water, and tyres before trips."},
+{id: 152, w: "chef", p: "n", d: "（飯店或餐館的）廚師；（尤指）廚師長，大廚，主廚", s: "He is one of the top chefs in Britain."},
+{id: 153, w: "chemistry", p: "n", d: "化學", s: "She studied chemistry and physics at college."},
+{id: 154, w: "chip", p: "n", d: "炸薯條", s: "I like to eat chips with fish for dinner."},
+{id: 155, w: "choice", p: "n", d: "選擇，挑選；抉擇", s: "If the product fails, you can choose a refund or replacement."},
+{id: 156, w: "church", p: "n", d: "教堂，禮拜堂", s: "The town has four churches where people go to pray."},
+{id: 157, w: "cigarette", p: "n", d: "香煙，紙煙", s: "He bought a packet of cigarettes from the shop."},
+{id: 158, w: "circle", p: "n", d: "圓；圓圈；圓形", s: "Coloured paper was cut into circles."},
+{id: 159, w: "circle", p: "v", d: "圈出；在…上畫圈", s: "Circle the answer you think is correct."},
+{id: 160, w: "classical", p: "adj", d: "（音樂）古典的", s: "Do you prefer classical music like Mozart and Mahler, or pop?"},
+{id: 161, w: "clear", p: "adj", d: "明白的；清楚的；易懂的；清晰的", s: "The teacher gave clear instructions for the homework assignment."},
+{id: 162, w: "clearly", p: "adv", d: "清楚地；明白地；清晰地；易懂地", s: "When you fill in the form, please write clearly in black ink."},
+{id: 163, w: "clever", p: "adj", d: "聰明的；伶俐的；機靈的", s: "Judy has never been very clever, but she tries hard."},
+{id: 164, w: "climate", p: "n", d: "氣候", s: "A hot climate is common in many desert areas."},
+{id: 165, w: "close", p: "adj", d: "（空間或時間上）接近的，靠近的", s: "Don't get too close to that dog, Rosie."},
+{id: 166, w: "closed", p: "adj", d: "關閉的，不開的", s: "It might be less draughty if the door were closed."},
+{id: 167, w: "clothing", p: "n", d: "衣服；（尤指某種用途的）服裝", s: "You can only take three pieces of clothing into the room."},
+{id: 168, w: "cloud", p: "n", d: "雲", s: "Do you think those are rain clouds on the horizon?"},
+{id: 169, w: "coach", p: "n", d: "教練；輔導老師；私人教師；家庭教師", s: "She is a tennis coach who helps players improve their skills."},
+{id: 170, w: "coast", p: "n", d: "海岸；沿海地區", s: "Rimini is a thriving resort on the east coast of Italy."},
+{id: 171, w: "code", p: "n", d: "密碼；代號；代碼", s: "The message was written in code."},
+{id: 172, w: "colleague", p: "n", d: "同事；同僚", s: "We're entertaining some colleagues of Carol's tonight."},
+{id: 173, w: "collect", p: "v", d: "（使）聚集，（使）集合，（使）集中", s: "After the party, I collected bottles from different parts of the house."},
+{id: 174, w: "column", p: "n", d: "欄目", s: "A dictionary has two columns per page."},
+{id: 175, w: "comedy", p: "n", d: "喜劇；喜劇片", s: "His latest movie is described as a \"romantic comedy\"."},
+{id: 176, w: "comfortable", p: "adj", d: "（傢俱和衣服）舒適的，舒服的，令人愜意的", s: "This sofa is very comfortable to sit on after a long day."},
+{id: 177, w: "comment", p: "n", d: "評論；意見；評價；評語", s: "I don't want any comments about my new haircut, thank you."},
+{id: 178, w: "communicate", p: "v", d: "交流，溝通（資訊）", s: "We can now communicate quickly with people around the whole world."},
+{id: 179, w: "community", p: "n", d: "社區；群體；社團，團體，界", s: "He's well known in the local community."},
+{id: 180, w: "compete", p: "v", d: "參加賽跑；參與競爭；爭奪", s: "Are you competing in the 100 metres?"},
+{id: 181, w: "competition", p: "n", d: "競賽，比賽", s: "A swimming competition will be held next week."},
+{id: 182, w: "complain", p: "v", d: "抱怨；發牢騷；訴苦", s: "Lots of people have complained about the noise."},
+{id: 183, w: "completely", p: "adv", d: "完全地，徹底地；十分地", s: "I completely agree with your opinion about the new school rules."},
+{id: 184, w: "condition", p: "n", d: "狀況；狀態", s: "Mum's pram is old but still in perfect condition for use."},
+{id: 185, w: "conference", p: "n", d: "會議，大會；討論會，協商會", s: "The conference on women's rights will start at nine o'clock."},
+{id: 186, w: "connect", p: "v", d: "（使或被）連接；（使或被）相連", s: "Can I connect my printer to your computer?"},
+{id: 187, w: "connected", p: "adj", d: "連在一起的；接通的", s: "The TV won't work if the cable's not connected."},
+{id: 188, w: "consider", p: "v", d: "認真考慮，斟酌，細想", s: "Don't make any decisions before you've considered the situation."},
+{id: 189, w: "contain", p: "v", d: "包含；容納；盛", s: "How much liquid do you think this bottle contains?"},
+{id: 190, w: "context", p: "n", d: "（事情存在、發生的）背景，環境", s: "It is important to understand the historical context of his plays."},
+{id: 191, w: "continent", p: "n", d: "洲，大洲，大陸", s: "The North American continent is very large."},
+{id: 192, w: "continue", p: "v", d: "（使）繼續，（使）持續，（使）延續", s: "The band continued to play as the boat went down."},
+{id: 193, w: "control", p: "n", d: "掌握；控制（權）；克制（力）；支配（權）", s: "She doesn't have any control over that child - it's embarrassing."},
+{id: 194, w: "control", p: "v", d: "命令；控制；管制；克制", s: "If you can't control your dog, put it on a lead!"},
+{id: 195, w: "cook", p: "n", d: "廚師", s: "She is a wonderful cook who makes delicious meals every day."},
+{id: 196, w: "cooker", p: "n", d: "廚灶，爐具", s: "A gas cooker is easy to use in the kitchen."},
+{id: 197, w: "copy", p: "n", d: "複製品，仿製品；副本", s: "This painting is a copy; the original hangs in the Louvre museum."},
+{id: 198, w: "copy", p: "v", d: "複製；臨摹；模仿，效仿", s: "They copied the design from the Japanese model and added changes."},
+{id: 199, w: "corner", p: "n", d: "角；拐角處；牆角", s: "You go around corners too fast when you're driving!"},
+{id: 200, w: "correctly", p: "adv", d: "正確地，無誤地，對地", s: "Have I pronounced your name correctly?"},
+{id: 201, w: "count", p: "v", d: "（按順序）數，數數；計算；計數", s: "Let's count out loud from one to ten together."},
+{id: 202, w: "couple", p: "n", d: "（相似或相同事物的）一對，一雙，幾個；（有某種聯繫之人的）一對，幾個", s: "The doctor said my leg should heal in a couple of days."},
+{id: 203, w: "cover", p: "v", d: "蓋上；覆蓋；遮蓋；遮蔽", s: "The light was so bright that I had to cover my eyes."},
+{id: 204, w: "crazy", p: "adj", d: "愚蠢的；荒唐的", s: "It is a crazy idea that will not work at all."},
+{id: 205, w: "creative", p: "adj", d: "有創造力的；創造性的；有創意的", s: "She is a very creative person who loves to draw."},
+{id: 206, w: "credit", p: "n", d: "賒購，賒帳，信用貸款", s: "They decided to buy the car on credit."},
+{id: 207, w: "crime", p: "n", d: "違法行爲，犯罪活動", s: "He spent his life involved in crime and bad choices."},
+{id: 208, w: "criminal", p: "n", d: "罪犯", s: "He was caught and sent to prison as a criminal."},
+{id: 209, w: "cross", p: "v", d: "越過；橫穿；橫渡；橫跨", s: "It's not a good place to cross the road."},
+{id: 210, w: "cross", p: "n", d: "（標示位置或錯誤的）叉號（X）", s: "Put a cross next to the name of the person you choose."},
+{id: 211, w: "crowd", p: "n", d: "人群；群衆", s: "A crowd of about 15,000 attended the concert."},
+{id: 212, w: "crowded", p: "adj", d: "擁擠的；擠滿人的", s: "By ten o'clock the bar was crowded."},
+{id: 213, w: "cry", p: "v", d: "哭，哭泣；流淚", s: "I could hear someone crying in the next room."},
+{id: 214, w: "cupboard", p: "n", d: "櫥櫃；壁櫥；壁櫃", s: "There is a kitchen cupboard full of clean dishes."},
+{id: 215, w: "curly", p: "adj", d: "鬈曲的，捲曲的", s: "He has blond hair that is naturally curly and very soft."},
+{id: 216, w: "cycle", p: "n", d: "腳踏車，單車，自行車", s: "He was riding his cycle home when a lorry hit him suddenly."},
+{id: 217, w: "cycle", p: "v", d: "騎腳踏車", s: "More people should cycle to work to stay healthy."},
+{id: 218, w: "daily", p: "adj", d: "每天地，天天地", s: "Take the tablets twice daily as the doctor has instructed you."},
+{id: 219, w: "danger", p: "n", d: "危險，風險", s: "Danger! Keep out of the area to avoid serious injury now."},
+{id: 220, w: "dark", p: "n", d: "黑暗，暗處", s: "Cats can see in the dark."},
+{id: 221, w: "data", p: "n", d: "資料，數據", s: "The data was collected by various researchers."},
+{id: 222, w: "dead", p: "adj", d: "死的，死亡的，去世的", s: "She's been dead for 20 years now."},
+{id: 223, w: "deal", p: "v", d: "分出；分發；（尤指）分牌，發牌", s: "Whose turn is it to deal?"},
+{id: 224, w: "dear", p: "exclam", d: "天哪（表示憤怒、失望、傷心、吃驚等）", s: "Oh dear! I've lost my keys again."},
+{id: 225, w: "death", p: "n", d: "死，死亡", s: "The disease causes thousands of deaths a year."},
+{id: 226, w: "decision", p: "n", d: "決定；決策；選擇", s: "She has had to make some very difficult decisions."},
+{id: 227, w: "deep", p: "adj", d: "深的，向下延伸的；有…深的", s: "The well is very deep and full of water."},
+{id: 228, w: "definitely", p: "adv", d: "肯定，當然，毫無疑問", s: "Have you definitely decided to go to Costa Rica?"},
+{id: 229, w: "degree", p: "n", d: "度，度數（尤指溫度或角度的度量單位，通常在數字後用符號 °來表示）", s: "There is a difference of three degrees between them."},
+{id: 230, w: "dentist", p: "n", d: "牙科醫生", s: "You should have your teeth checked by a dentist twice a year."},
+{id: 231, w: "department", p: "n", d: "（組織或機構中的）部，系，處，科，室", s: "The chemistry department is located on the second floor."},
+{id: 232, w: "depend", p: "v", d: "由…決定，取決於", s: "Whether we go depends on the cost of the trip."},
+{id: 233, w: "desert", p: "n", d: "沙漠，荒漠", s: "They were lost in the desert for nine days."},
+{id: 234, w: "designer", p: "n", d: "設計者，設計師", s: "She is a famous fashion designer in our country."},
+{id: 235, w: "destroy", p: "v", d: "毀壞，摧毀，毀滅", s: "Most of the old city was destroyed by bombs during the war."},
+{id: 236, w: "detective", p: "n", d: "偵探", s: "He works as a private detective solving crimes."},
+{id: 237, w: "develop", p: "v", d: "（使）發展；（使）發育；（使）成長", s: "It became clear that he wasn't developing like other boys."},
+{id: 238, w: "device", p: "n", d: "裝置，器械", s: "This electronic device helps people communicate easily."},
+{id: 239, w: "diary", p: "n", d: "日記，日誌", s: "While in hiding, Anne Frank kept a diary."},
+{id: 240, w: "differently", p: "adv", d: "不同地，不一樣地，有差別地", s: "Are girls treated differently in your school?"},
+{id: 241, w: "digital", p: "adj", d: "（用一串分別代表信號正負的數字1和0來記錄或存儲資訊）數位的", s: "Digital data is stored on computers and mobile phones."},
+{id: 242, w: "direct", p: "adj", d: "直通的，直達的", s: "A direct route is faster than a long one."},
+{id: 243, w: "direction", p: "n", d: "方向，朝向", s: "\"No, go that way,\" I said, pointing in the opposite direction."},
+{id: 244, w: "director", p: "n", d: "經理，管理者，主任，董事", s: "The board of directors met to discuss the plan."},
+{id: 245, w: "disagree", p: "v", d: "不同意，持異議，反對", s: "I'm afraid I have to disagree with you on that issue."},
+{id: 246, w: "disappear", p: "v", d: "消失；失蹤", s: "The search was called off for the sailors who disappeared."},
+{id: 247, w: "disaster", p: "n", d: "災難，大禍", s: "An inquiry was ordered into the recent rail disaster."},
+{id: 248, w: "discover", p: "v", d: "（尤指首次）發現，找到", s: "Who discovered America many years ago?"},
+{id: 249, w: "discovery", p: "n", d: "（尤指首次）發現（的過程）；被發現的事物", s: "The discovery of electricity changed the world."},
+{id: 250, w: "discussion", p: "n", d: "討論，議論，談論", s: "We will have discussions about possible redundancies soon."},
+{id: 251, w: "disease", p: "n", d: "病，疾病", s: "A contagious disease can spread quickly through a population."},
+{id: 252, w: "distance", p: "n", d: "距離，路程", s: "What is the distance between Madrid and Barcelona?"},
+{id: 253, w: "divorced", p: "adj", d: "離婚的，離異的", s: "She is divorced and has two children from her previous marriage."},
+{id: 254, w: "document", p: "n", d: "（尤指正式的）文件，公文", s: "Please sign the legal document on the dotted line."},
+{id: 255, w: "double", p: "adj", d: "兩倍的；成雙的；雙份的", s: "The word \"cool\" has a double \"o\" in the middle."},
+{id: 256, w: "double", p: "det", d: "兩倍，雙倍", s: "I paid double for those trousers last week."},
+{id: 257, w: "double", p: "v", d: "加一倍，翻一番", s: "Company profits have doubled since the introduction of new technology."},
+{id: 258, w: "download", p: "v", d: "（尤指從網際網路或較大型電腦上）下載", s: "Buyers can download his latest novel to read on a mobile device."},
+{id: 259, w: "download", p: "n", d: "下載程式；下載資訊", s: "You can get a free download of the new software."},
+{id: 260, w: "downstairs", p: "adj", d: "朝樓下的，在樓下的（尤指底層）", s: "The downstairs bathroom is currently being renovated this week."},
+{id: 261, w: "drama", p: "n", d: "戲劇；舞臺劇；表演", s: "She's starred in several TV dramas."},
+{id: 262, w: "drawing", p: "n", d: "繪畫；圖畫", s: "My daughter Rosie absolutely loves drawing in her sketchbook."},
+{id: 263, w: "dream", p: "n", d: "夢，睡夢，夢境", s: "I had a very good dream about my vacation last night."},
+{id: 264, w: "dream", p: "v", d: "做夢；夢見", s: "What did you dream about last night?"},
+{id: 265, w: "drive", p: "n", d: "驅車出行；駕車路程", s: "It's a long drive from Auckland to Wellington."},
+{id: 266, w: "driving", p: "n", d: "駕駛的能力；駕駛的方式", s: "He is taking a driving lesson to get his license."},
+{id: 267, w: "drop", p: "v", d: "（使）落下，（使）掉下；丟下", s: "She accidentally dropped her keys on the floor."},
+{id: 268, w: "drug", p: "n", d: "藥，藥物，藥品", s: "The doctor prescribed a pain-killing drug for her headache."},
+{id: 269, w: "dry", p: "adj", d: "乾的，乾燥的", s: "I hung his wet trousers on the radiator, but they're not dry."},
+{id: 270, w: "dry", p: "v", d: "（使）變乾，（使）乾燥；晾乾，烘乾", s: "Will this paint dry by tomorrow?"},
+{id: 271, w: "earn", p: "v", d: "賺（錢）；掙得；賺得", s: "I hope to earn more than $80,000 a year soon."},
+{id: 272, w: "earth", p: "n", d: "地球；世界", s: "The earth takes about 365 days to go around the sun."},
+{id: 273, w: "easily", p: "adv", d: "容易地；輕易地；不費力地", s: "I can easily be home early tonight, if you want."},
+{id: 274, w: "education", p: "n", d: "教育；受教育獲得的知識", s: "As a child he received most of his education at home."},
+{id: 275, w: "effect", p: "n", d: "效果；影響；結果", s: "The radiation leak had a disastrous effect on the environment."},
+{id: 276, w: "either", p: "det/pron", d: "（兩種可能性的選擇）要麽…要麽，不是…就是，或者…或者；（兩者中）任何一個", s: "Do you prefer pork or beef? \"I don't like either.\""},
+{id: 277, w: "either", p: "adv", d: "（用於否定句）也", s: "I don't eat meat and my husband doesn't either."},
+{id: 278, w: "electric", p: "adj", d: "用電的；電動的", s: "I bought a new electric kettle to boil water faster."},
+{id: 279, w: "electrical", p: "adj", d: "電的；與電有關的", s: "You should call an electrician to fix the electrical equipment."},
+{id: 280, w: "electricity", p: "n", d: "電；電能", s: "The electricity has been turned off."},
+{id: 281, w: "electronic", p: "adj", d: "（尤指設備）使用電子器件的，電子的", s: "She loves to play the electronic keyboard in her room."},
+{id: 282, w: "employ", p: "v", d: "僱用", s: "How many people does your company employ?"},
+{id: 283, w: "employee", p: "n", d: "受僱者，僱員，員工", s: "The number of employees in the company has trebled."},
+{id: 284, w: "employer", p: "n", d: "僱用者，僱主", s: "We need a reference from your former employer."},
+{id: 285, w: "empty", p: "adj", d: "空的；無人的", s: "The house has been empty for several months now."},
+{id: 286, w: "ending", p: "n", d: "（故事的）結尾，結局", s: "People want love stories with happy endings."},
+{id: 287, w: "energy", p: "n", d: "精力；活力；幹勁", s: "Since I started eating more healthily I've got so much more energy."},
+{id: 288, w: "engine", p: "n", d: "引擎；發動機", s: "The car has a very powerful jet engine under the hood."},
+{id: 289, w: "engineer", p: "n", d: "工程師；工程（或機械）設計人員", s: "My brother is a civil engineer who designs bridges."},
+{id: 290, w: "enormous", p: "adj", d: "極大的；巨大的；龐大的", s: "They live in an enormous house with ten bedrooms."},
+{id: 291, w: "enter", p: "v", d: "進來；進去；進入", s: "The police entered the building through the side door quietly."},
+{id: 292, w: "environment", p: "n", d: "自然環境", s: "Chemicals have a damaging effect on the environment."},
+{id: 293, w: "equipment", p: "n", d: "設備；器材；用具", s: "The office equipment needs to be updated very soon."},
+{id: 294, w: "error", p: "n", d: "錯誤；謬誤；差錯", s: "He admitted that he'd made an error."},
+{id: 295, w: "especially", p: "adv", d: "特別，尤其，格外", s: "She's not especially interested in sport."},
+{id: 296, w: "essay", p: "n", d: "（尤指學生寫的作爲課程作業的）短文；論說文；小品文，散文", s: "For homework I want you to write an essay on endangered species."},
+{id: 297, w: "everyday", p: "adj", d: "日常的；通常的；普通的", s: "The everyday lives of ordinary Russian citizens are often very simple."},
+{id: 298, w: "everywhere", p: "adv", d: "各個地方，處處，各處", s: "His children go everywhere with him."},
+{id: 299, w: "evidence", p: "n", d: "證據；證明", s: "Police found no evidence of a link to the murder."},
+{id: 300, w: "exact", p: "adj", d: "精確的；確切的；正確的", s: "The exact distance is 1.838 metres."},
+{id: 301, w: "exactly", p: "adv", d: "精確地；確切地；完全準確地", s: "The journey took exactly three hours."},
+{id: 302, w: "excellent", p: "adj", d: "卓越的；優秀的；傑出的；極好的", s: "The hotel we stayed at had excellent food and service."},
+{id: 303, w: "except", p: "prep", d: "（表示不包括）除…之外", s: "The museum is open daily except Monday(s)."},
+{id: 304, w: "exist", p: "v", d: "存在；實際上有", s: "Many people still believe that ghosts and spirits really do exist."},
+{id: 305, w: "expect", p: "v", d: "預料，預計；期待", s: "We are expecting a lot of applicants for the job."},
+{id: 306, w: "experience", p: "n", d: "經驗；經歷；實踐", s: "Do you have any experience of working with kids?"},
+{id: 307, w: "experiment", p: "n", d: "實驗；試驗；試用", s: "Some people believe that experiments on animals should be banned."},
+{id: 308, w: "expert", p: "n", d: "專家；內行；行家", s: "She is a leading expert in the field of marine biology."},
+{id: 309, w: "expert", p: "adj", d: "專家的；內行的", s: "The centre provides expert advice for people with financial problems."},
+{id: 310, w: "explanation", p: "n", d: "解釋；說明；給出的原因", s: "The most likely explanation is that his plane was delayed."},
+{id: 311, w: "express", p: "v", d: "陳述；表達；表露", s: "Her eyes expressed a deep and profound sadness after the news."},
+{id: 312, w: "expression", p: "n", d: "詞；詞語；措詞", s: "He uses a lot of unusual expressions."},
+{id: 313, w: "extreme", p: "adj", d: "極大的；極度的；極端的", s: "The hikers faced extreme weather conditions on the mountain."},
+{id: 314, w: "extremely", p: "adv", d: "非常；極端；極其", s: "The visiting team played extremely well during the entire match."},
+{id: 315, w: "factor", p: "n", d: "因素；要素", s: "People's voting habits are influenced by political, social and economic factors."},
+{id: 316, w: "factory", p: "n", d: "工廠", s: "The old shoe factory has been converted into modern apartments."},
+{id: 317, w: "fail", p: "v", d: "失敗；未能做到", s: "She moved to London to find work as a model, but failed."},
+{id: 318, w: "fair", p: "adj", d: "合理的；公平的；公正的；平等待人的", s: "The referee made a fair decision that both teams accepted."},
+{id: 319, w: "fall", p: "n", d: "跌倒；跌落；倒下", s: "He took a nasty fall and hurt his back during the game."},
+{id: 320, w: "fan", p: "n", d: "…迷，狂熱愛好者；熱烈崇拜者", s: "More than 15,000 Liverpool fans attended Saturday's game."},
+{id: 321, w: "farm", p: "v", d: "種植；養殖", s: "The Stamfords have farmed this land for over a hundred years."},
+{id: 322, w: "farming", p: "n", d: "務農；畜牧；養殖；農場經營", s: "My grandfather decided to take up farming after he retired."},
+{id: 323, w: "fashion", p: "n", d: "（尤指服裝、髮型、妝容的）流行款式，時興式樣", s: "Long hair is back in fashion for men."},
+{id: 324, w: "fat", p: "n", d: "脂肪", s: "This type of cheese has a very high body fat content."},
+{id: 325, w: "fear", p: "n", d: "害怕，懼怕；擔憂", s: "Trembling with fear, she handed over the money to the gunman."},
+{id: 326, w: "feature", p: "n", d: "特色，特徵，特點", s: "The town's main features are its beautiful mosque and ancient marketplace."},
+{id: 327, w: "feed", p: "v", d: "給（人、團體或動物）提供食物；餵養", s: "I usually feed the neighbour's cat while she's away."},
+{id: 328, w: "female", p: "adj", d: "女性的；婦女的；雌的；母的", s: "She was voted the best female vocalist."},
+{id: 329, w: "female", p: "n", d: "雌性動物；女人，女性", s: "The kitten was actually a female, not a male."},
+{id: 330, w: "fiction", p: "n", d: "小說", s: "The book is fiction and not intended as a historical account."},
+{id: 331, w: "field", p: "n", d: "田；地；牧場", s: "We drove past fields of ripening wheat."},
+{id: 332, w: "fight", p: "v", d: "搏鬥；打鬥；打架", s: "There were children fighting in the playground."},
+{id: 333, w: "fight", p: "n", d: "爭吵；吵架；打架", s: "My brother is always getting into fights at his school."},
+{id: 334, w: "figure", p: "n", d: "數字", s: "Can you read this figure? Is it a three or an eight?"},
+{id: 335, w: "film", p: "v", d: "拍攝（電影）", s: "Most of the scenes were filmed in a studio."},
+{id: 336, w: "final", p: "n", d: "決賽", s: "Last year we got through to the final."},
+{id: 337, w: "finally", p: "adv", d: "最後；終於", s: "We finally got home at midnight."},
+{id: 338, w: "finger", p: "n", d: "（尤指除大拇指之外的）手指", s: "He noticed her long delicate fingers."},
+{id: 339, w: "finish", p: "n", d: "（比賽的）結果，結束；（某事的）最後階段（或部分）", s: "The race had a very exciting and close finish."},
+{id: 340, w: "first", p: "n", d: "第一個（做某事的）人；頭一件（發生或提及的）事", s: "She was one of the first to arrive."},
+{id: 341, w: "firstly", p: "adv", d: "第一，首先", s: "Firstly, we don't have enough money, and secondly, no time."},
+{id: 342, w: "fish", p: "v", d: "捕（魚）；釣（魚）", s: "They are going to fish for salmon in the river tomorrow."},
+{id: 343, w: "fishing", p: "n", d: "釣魚；捕魚", s: "My dad loves to go fishing."},
+{id: 344, w: "fit", p: "v", d: "合適，合身；可容納", s: "That blue jacket fits you perfectly."},
+{id: 345, w: "fit", p: "adj", d: "健壯的，健康的", s: "He goes to the gym every day to keep himself fit."},
+{id: 346, w: "fix", p: "v", d: "修理", s: "They couldn't fix my old computer, so I bought a new one."},
+{id: 347, w: "flat", p: "adj", d: "水平的；平坦的", s: "An ice rink needs to be completely flat."},
+{id: 348, w: "flu", p: "n", d: "流行性感冒，流感", s: "The doctor said I have a flu virus and need to rest."},
+{id: 349, w: "fly", p: "n", d: "蠅；蒼蠅", s: "A fly was buzzing against the window."},
+{id: 350, w: "flying", p: "n", d: "搭乘飛機", s: "My friend Annette is very scared of flying in airplanes."},
+{id: 351, w: "flying", p: "adj", d: "能飛行的", s: "Flying insects can move through the air very quickly."},
+{id: 352, w: "focus", p: "v", d: "（尤指注意力或興趣的）中心，焦點", s: "I think Dave likes to be the focus of attention."},
+{id: 353, w: "focus", p: "n", d: "集中，特別關注", s: "She was distracted and finding it hard to focus."},
+{id: 354, w: "following", p: "adj", d: "接著的", s: "The following programme contains scenes that may be disturbing to some viewers."},
+{id: 355, w: "foreign", p: "adj", d: "外國的", s: "Spain was the first foreign country she had visited."},
+{id: 356, w: "forest", p: "n", d: "森林；林區", s: "The forest near our house is very big and green."},
+{id: 357, w: "fork", p: "n", d: "餐叉", s: "Please use a fork to eat your salad at dinner."},
+{id: 358, w: "formal", p: "adj", d: "（語言、服裝和行為）莊重的，正規的，適合正式場合的", s: "We attended a formal dinner party with many important guests there."},
+{id: 359, w: "fortunately", p: "adv", d: "幸運地，走運地", s: "Fortunately, we got home before it started to rain."},
+{id: 360, w: "forward", p: "adv", d: "向前", s: "She leaned forward to whisper something in my ear."},
+{id: 361, w: "free", p: "adv", d: "免費", s: "The elderly travel free on public transport."},
+{id: 362, w: "fresh", p: "adj", d: "（食物或花）新鮮的，非冷凍的", s: "Fresh fruit and vegetables are good for your health."},
+{id: 363, w: "fridge", p: "n", d: "冰箱，電冰箱", s: "Don't forget to put the milk back in the fridge."},
+{id: 364, w: "frog", p: "n", d: "蛙，青蛙", s: "Frogs make a low noise called a croak."},
+{id: 365, w: "fun", p: "adj", d: "有趣的；令人愉快的", s: "There are lots of fun things to do here."},
+{id: 366, w: "furniture", p: "n", d: "傢俱", s: "They have a lot of antique furniture."},
+{id: 367, w: "further", p: "adj", d: "更多的；另外的", s: "Have you anything further to add?"},
+{id: 368, w: "future", p: "adj", d: "未來的，將來的", s: "Of course we'll keep you up to date about any future developments."},
+{id: 369, w: "gallery", p: "n", d: "（藝術作品）陳列館；美術館；畫廊", s: "The National Portrait Gallery has many famous paintings on display now."},
+{id: 370, w: "gap", p: "n", d: "缺口；豁口；裂口", s: "The children squeezed through a gap in the wall."},
+{id: 371, w: "gas", p: "n", d: "氣，氣體", s: "Oxygen, hydrogen, and nitrogen are all gases."},
+{id: 372, w: "gate", p: "n", d: "（通常由金屬條或木頭條板做的）大門，柵欄門，圍牆門", s: "The front gate was locked to keep the garden safe."},
+{id: 373, w: "general", p: "adj", d: "全體的，總的，普遍的", s: "The general feeling is that justice was not served."},
+{id: 374, w: "gift", p: "n", d: "禮物；贈品", s: "She gave me a birthday gift that I really liked."},
+{id: 375, w: "goal", p: "n", d: "（足球或曲棍球等的）球門", s: "Black kicked the ball into the goal to score points."},
+{id: 376, w: "god", p: "n", d: "（尤指基督教、猶太教和伊斯蘭教中的）上帝，天主，真主", s: "Do you believe in God and attend church every Sunday morning?"},
+{id: 377, w: "gold", p: "n", d: "金，金子，黃金", s: "Gold jewellery is often very expensive to buy."},
+{id: 378, w: "gold", p: "adj", d: "金質的；金色的", s: "The church has a beautiful gold dome shining in the sunlight."},
+{id: 379, w: "golf", p: "n", d: "高爾夫球（運動）", s: "We often play a round of golf at the weekend."},
+{id: 380, w: "good", p: "n", d: "善；符合道德的行為；正直的行為", s: "There is an eternal struggle between good and evil."},
+{id: 381, w: "government", p: "n", d: "政府，內閣", s: "The government of Israel makes important decisions."},
+{id: 382, w: "grass", p: "n", d: "草，青草", s: "A blade of grass grew tall in the garden."},
+{id: 383, w: "greet", p: "v", d: "問候；迎接；向…打招呼；對…作出反應", s: "He greeted me at the door."},
+{id: 384, w: "ground", p: "n", d: "地，地面", s: "I sat down on the ground."},
+{id: 385, w: "guest", p: "n", d: "客人，賓客", s: "150 guests were invited to the wedding."},
+{id: 386, w: "guide", p: "n", d: "導遊，嚮導", s: "We hired a guide to take us up into the mountains."},
+{id: 387, w: "guide", p: "v", d: "給…領路，指引，引導", s: "The shop assistant guided me to the shelf with gardening books."},
+{id: 388, w: "gun", p: "n", d: "槍；炮", s: "The British police do not carry guns."},
+{id: 389, w: "guy", p: "n", d: "男人", s: "He's a really nice guy who always helps his friends at school."},
+{id: 390, w: "habit", p: "n", d: "習慣", s: "I always buy the same brand of toothpaste out of habit."},
+{id: 391, w: "half", p: "adv", d: "一半，半個", s: "The glass was half full of water after I poured some in."},
+{id: 392, w: "hall", p: "n", d: "大廳；走廊", s: "I left my bags in the hall."},
+{id: 393, w: "happily", p: "adv", d: "高興地，幸福地", s: "He was happily married with two young children."},
+{id: 394, w: "headache", p: "n", d: "頭痛", s: "I've got a splitting headache that won't go away."},
+{id: 395, w: "heart", p: "n", d: "心臟", s: "He's got a weak heart and must be careful."},
+{id: 396, w: "heat", p: "n", d: "熱，高溫，熱度", s: "The heat of the sun can be very strong in summer."},
+{id: 397, w: "heat", p: "v", d: "（使）變熱，（使）變暖", s: "A large house like this must be expensive to heat."},
+{id: 398, w: "heavy", p: "adj", d: "重的，沈重的", s: "Heavy equipment is difficult to move by yourself."},
+{id: 399, w: "height", p: "n", d: "高，高度", s: "The sheer height of New York's skyscrapers is so impressive."},
+{id: 400, w: "helpful", p: "adj", d: "願意幫忙的；有幫助的，有用的", s: "She's such a pleasant, helpful child!"},
+{id: 401, w: "hero", p: "n", d: "英雄", s: "He became a national hero after winning the gold medal."},
+{id: 402, w: "hers", p: "pron", d: "她的（所有物）", s: "That beautiful red car parked outside is hers."},
+{id: 403, w: "herself", p: "pron", d: "她自己", s: "She kept telling herself that nothing was wrong."},
+{id: 404, w: "hide", p: "v", d: "把…藏起來；躲藏", s: "She used to hide her diary under her pillow."},
+{id: 405, w: "high", p: "adv", d: "在高處，高高地", s: "The bird flew so high that we could barely see it."},
+{id: 406, w: "hill", p: "n", d: "小山，丘陵", s: "Hills are not as high as mountains."},
+{id: 407, w: "himself", p: "pron", d: "他自己；它自己", s: "He accidentally cut himself while he was shaving this morning."},
+{id: 408, w: "his", p: "pron", d: "他的；它的", s: "This is not my book, so it must be his."},
+{id: 409, w: "hit", p: "v", d: "擊，打", s: "Teachers are not allowed to hit their pupils."},
+{id: 410, w: "hit", p: "n", d: "擊，打", s: "She gave him a hit on the head which knocked him flying."},
+{id: 411, w: "hockey", p: "n", d: "曲棍球運動", s: "Many people in Canada love to play hockey in the winter."},
+{id: 412, w: "hold", p: "v", d: "握住，抓住", s: "Can you hold the bag while I open the door?"},
+{id: 413, w: "hole", p: "n", d: "洞，孔", s: "We dug a hole and planted the tree."},
+{id: 414, w: "home", p: "adj", d: "家裡的，居家的", s: "Many people now enjoy the benefits of home ownership."},
+{id: 415, w: "hope", p: "n", d: "希望，祈望", s: "What are your hopes and dreams for the future?"},
+{id: 416, w: "huge", p: "adj", d: "巨大的，龐大的", s: "They live in a huge house."},
+{id: 417, w: "human", p: "adj", d: "人的，人類的", s: "The human body is composed of about 60 percent water."},
+{id: 418, w: "human", p: "n", d: "人，人類", s: "The damage done to our planet is caused by humans."},
+{id: 419, w: "hurt", p: "v", d: "（使）感到疼痛；弄傷", s: "Please tell the doctor exactly where it hurts."},
+{id: 420, w: "hurt", p: "adj", d: "受傷的；疼痛的", s: "Let me help you up. Are you hurt?"},
+{id: 421, w: "ideal", p: "adj", d: "完美的，理想的", s: "This sunny weather is ideal for a picnic in the park."},
+{id: 422, w: "identify", p: "v", d: "認出，識別", s: "Even the smallest baby can identify its mother by her voice."},
+{id: 423, w: "ill", p: "adj", d: "生病的，不舒服的", s: "I felt ill so I went home."},
+{id: 424, w: "illness", p: "n", d: "（身體或精神上的）疾病", s: "He died at home after a long illness."},
+{id: 425, w: "image", p: "n", d: "圖像", s: "Most simple leaflets will include text and images."},
+{id: 426, w: "immediately", p: "adv", d: "立即，馬上", s: "We really ought to leave immediately."},
+{id: 427, w: "impossible", p: "adj", d: "（行動或事件）不可能的，辦不到的", s: "It was impossible to sleep because of the noise."},
+{id: 428, w: "included", p: "adj", d: "包括", s: "The trip cost a total of £250, insurance included."},
+{id: 429, w: "including", p: "prep", d: "包括…（在內）", s: "Eight people, including two children, were injured in the explosion."},
+{id: 430, w: "increase", p: "v", d: "增大；增加；增強", s: "Incidents of armed robbery have increased over the last few years."},
+{id: 431, w: "increase", p: "n", d: "（數量或尺寸）增加；增長", s: "The government announced a significant price increase for fuel."},
+{id: 432, w: "incredible", p: "adj", d: "難以置信的", s: "She told us an incredible story about her journey."},
+{id: 433, w: "independent", p: "adj", d: "獨立的", s: "She is a very independent and self-sufficient young woman."},
+{id: 434, w: "individual", p: "n", d: "個人，個體", s: "Every individual has rights which must never be taken away."},
+{id: 435, w: "individual", p: "adj", d: "個體的，個人的", s: "Each individual table is finished by hand."},
+{id: 436, w: "industry", p: "n", d: "工業；產業；生產製造", s: "The country has a booming tourism trade and industry."},
+{id: 437, w: "informal", p: "adj", d: "非正式的，非正規的；（服裝）日常使用的；（言行）隨意的", s: "The two groups agreed to hold an informal meeting."},
+{id: 438, w: "injury", p: "n", d: "傷害，損傷", s: "He was unable to play because of a serious knee injury."},
+{id: 439, w: "insect", p: "n", d: "昆蟲", s: "Ants, beetles, butterflies, and flies are all insects."},
+{id: 440, w: "inside", p: "prep", d: "在...內；在...裡", s: "Please go inside the house and wait for me in the kitchen."},
+{id: 441, w: "inside", p: "adv", d: "在裡面", s: "We had to move inside when it started to rain."},
+{id: 442, w: "inside", p: "n", d: "裡面，內部", s: "Did you clean the inside of the car?"},
+{id: 443, w: "inside", p: "adj", d: "內部的；裡面的", s: "The inside pages of the newspaper are full of interesting news."},
+{id: 444, w: "instead", p: "adv", d: "作為替代", s: "There's no coffee - would you like a cup of tea instead?"},
+{id: 445, w: "instruction", p: "n", d: "用法說明；操作指南", s: "The cooking instructions say to bake it for half an hour."},
+{id: 446, w: "instructor", p: "n", d: "教練", s: "She is a very popular and experienced aerobics instructor."},
+{id: 447, w: "instrument", p: "n", d: "樂器", s: "Which musical instrument do you like to play the most?"},
+{id: 448, w: "intelligent", p: "adj", d: "有才智的；聰穎的，理解力強的", s: "He is a highly intelligent and well-respected young man."},
+{id: 449, w: "international", p: "adj", d: "國際的", s: "She is very interested in studying international politics at university."},
+{id: 450, w: "introduction", p: "n", d: "介紹，引見", s: "You'll have to make the introductions at the party tonight."},
+{id: 451, w: "invent", p: "v", d: "發明，創造", s: "The first safety razor was invented by King C. Gillette in 1903."},
+{id: 452, w: "invention", p: "n", d: "發明，創造", s: "The world changed rapidly after the invention of the phone."},
+{id: 453, w: "invitation", p: "n", d: "邀請，約請", s: "Thanks for the invitation to your birthday party."},
+{id: 454, w: "invite", p: "v", d: "邀請，約請", s: "We are invited to Lola's party on Saturday evening this week."},
+{id: 455, w: "involve", p: "v", d: "包括，包含", s: "The job will involve working with many different people."},
+{id: 456, w: "item", p: "n", d: "條，項目", s: "The last item on the shopping list is milk."},
+{id: 457, w: "itself", p: "pron", d: "它自己，它本身", s: "The cat licked itself all over."},
+{id: 458, w: "jam", p: "n", d: "果醬", s: "I like strawberry jam on my toast in the morning."},
+{id: 459, w: "jazz", p: "n", d: "爵士樂；爵士樂曲", s: "I love listening to modern jazz music."},
+{id: 460, w: "jewellery", p: "n", d: "（總稱）珠寶，首飾", s: "She keeps her beautiful jewellery in a special box."},
+{id: 461, w: "joke", p: "n", d: "笑話；玩笑", s: "Did I tell you the joke about the chicken crossing the road?"},
+{id: 462, w: "joke", p: "v", d: "說笑話", s: "They joked and laughed as they looked at the photos."},
+{id: 463, w: "journalist", p: "n", d: "新聞記者；報紙撰稿人；廣播員", s: "She works as a journalist for a local newspaper."},
+{id: 464, w: "jump", p: "v", d: "跳，躍；跳躍", s: "The children were jumping up and down with excitement."},
+{id: 465, w: "jump", p: "n", d: "一躍而起", s: "He won with a jump of 8.5 metres."},
+{id: 466, w: "kid", p: "n", d: "小孩", s: "He took the kids to the park while I was working."},
+{id: 467, w: "kill", p: "v", d: "殺死；弄死；使致死", s: "Her parents were killed in a plane crash."},
+{id: 468, w: "king", p: "n", d: "國王，君王", s: "The king ruled his country for many years."},
+{id: 469, w: "knee", p: "n", d: "膝，膝蓋", s: "The baby was crawling around on its hands and knees."},
+{id: 470, w: "knife", p: "n", d: "刀", s: "You can cut the bread with a sharp knife."},
+{id: 471, w: "knock", p: "v", d: "（反覆地）敲，擊，打", s: "She knocked on the window to attract his attention."},
+{id: 472, w: "knowledge", p: "n", d: "知識；學問；學識；了解；理解", s: "Her knowledge of English grammar is very extensive."},
+{id: 473, w: "lab", p: "n", d: "實驗室；實驗大樓（同 laboratory）", s: "The students went to the science lab for their chemistry class."},
+{id: 474, w: "lady", p: "n", d: "女士", s: "There's a young lady here to see you."},
+{id: 475, w: "lake", p: "n", d: "湖，湖泊", s: "We used to go boating on that lake."},
+{id: 476, w: "lamp", p: "n", d: "（尤指帶燈罩的）燈", s: "The lamp gives a soft light to the room."},
+{id: 477, w: "land", p: "v", d: "（使）著陸，（使）落地，（使）降落", s: "We should land in Madrid at 7 a.m."},
+{id: 478, w: "laptop", p: "n", d: "手提電腦，攜帶型電腦，筆記型電腦", s: "I opened my laptop and started typing."},
+{id: 479, w: "last", p: "adv", d: "最終的；最後的", s: "Johnson finished last in the race, but who was second to last?"},
+{id: 480, w: "last", p: "n", d: "最後來的人（或發生的事）", s: "Sorry I'm late—am I the last?"},
+{id: 481, w: "last", p: "v", d: "持續，延續，繼續", s: "The meeting lasted for two hours and ended at five."},
+{id: 482, w: "later", p: "adj", d: "晚一些的；稍後的", s: "We could catch a later train."},
+{id: 483, w: "laughter", p: "n", d: "笑；笑聲", s: "She laughed loudly and roared with laughter at the joke."},
+{id: 484, w: "law", p: "n", d: "法，法律；法律制度，法律體系", s: "There are laws against drinking in the street."},
+{id: 485, w: "lawyer", p: "n", d: "律師", s: "I want to see my lawyer before I say anything."},
+{id: 486, w: "lazy", p: "adj", d: "懶的，懶惰的", s: "Managers had complained that the workers were lazy and unreliable."},
+{id: 487, w: "lead", p: "v", d: "領導，帶領，率領", s: "I think we've chosen the right person to lead the expedition."},
+{id: 488, w: "leader", p: "n", d: "領導，領導人", s: "The team leader helped everyone understand the new plan."},
+{id: 489, w: "learning", p: "n", d: "（對知識的）學習", s: "This new technique makes learning English much more fun today."},
+{id: 490, w: "least", p: "det/pron", d: "最少的；最小的", s: "He's the best teacher, even though he has the least experience."}
+    ];
+
+    let questionBank = [];
+
+    // Helper to find the actual word form in the sentence
+    function preprocessQuestions() {
+        questionBank = rawData.map(item => {
+            // Remove double quotes often found in CSV imports
+            let cleanSentence = item.s.replace(/^"|"$/g, '').replace(/""/g, '"');
+            let baseForm = item.w;
+            
+            // Default to base form
+            let matchedWord = baseForm;
+
+            // Try to find the conjugated form in the sentence
+            const tokens = cleanSentence.split(/[\s,.!?;:()"]+/);
+            
+            // Strategy 0: Check for multi-word phrases first (e.g., "according to")
+            // This regex looks for the base form (case insensitive) within the sentence
+            const phraseRegex = new RegExp(`\\b${baseForm.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')}\\b`, 'i');
+            const phraseMatch = cleanSentence.match(phraseRegex);
+            
+            if (phraseMatch) {
+                matchedWord = phraseMatch[0];
+            } else {
+                // Strategy 1: Look for word starting with base
+                let found = tokens.find(t => t.toLowerCase().startsWith(baseForm.toLowerCase()));
+                
+                // Strategy 2: If not found, and base ends in 'e', look for base minus 'e' (e.g. manipulate -> manipulated)
+                if (!found && baseForm.endsWith('e')) {
+                    let stem = baseForm.slice(0, -1);
+                    found = tokens.find(t => t.toLowerCase().startsWith(stem.toLowerCase()));
+                }
+
+                // Strategy 3: If not found, and base ends in 'y', look for base minus 'y' (e.g. try -> tries)
+                if (!found && baseForm.endsWith('y')) {
+                    let stem = baseForm.slice(0, -1);
+                    found = tokens.find(t => t.toLowerCase().startsWith(stem.toLowerCase()));
+                }
+                
+                // Strategy 4: Exact match check (fallback)
+                if (!found) {
+                     found = tokens.find(t => t.toLowerCase() === baseForm.toLowerCase());
+                }
+
+                if (found) {
+                    // Remove any trailing non-letter characters that might have stuck
+                    matchedWord = found.replace(/[^a-zA-Z-]$/g, '');
+                }
+            }
+
+            return {
+                word: matchedWord,
+                baseForm: baseForm,
+                pos: item.p,
+                definition_ch: item.d.replace(/^"|"$/g, ''), // Clean quotes from definition
+                sentence: cleanSentence
+            };
+        });
+    }
+
+    function createBlanks(bank) {
+        bank.forEach(q => {
+            // Escape special regex characters in the word
+            const escapedWord = q.word.replace(/[.*+?^${}()|[]]/g, '\\$&'); 
+            // Use word boundary \b to ensure we don't replace parts of other words
+            const regex = new RegExp(`\\b${escapedWord}\\b`, 'gi');
+            
+            if (regex.test(q.sentence)) {
+                q.sentence = q.sentence.replace(regex, '_______');
+            } else {
+                 // Fallback if word identification failed slightly (e.g. case mismatch or punctuation)
+                 // Try case insensitive string replace
+                 const lowerSentence = q.sentence.toLowerCase();
+                 const lowerWord = q.word.toLowerCase();
+                 const index = lowerSentence.indexOf(lowerWord);
+                 if (index !== -1) {
+                     q.sentence = q.sentence.substring(0, index) + '_______' + q.sentence.substring(index + lowerWord.length);
+                 }
+            }
+        });
+        return bank;
+    }
+
+    function correctIndefiniteArticles(bank) {
+        // Look for "a _______" or "an _______" (case insensitive) not preceded by another slash
+        const articleRegex = /(?<!\/)\b(a|an)\s+_______/gi;
+        const replacement = 'a/an _______';
+
+        bank.forEach(question => {
+            // Check start of sentence cases specifically to handle capitalization
+            if (question.sentence.startsWith('A _______')) {
+                question.sentence = question.sentence.replace('A _______', 'A/An _______');
+            } else if (question.sentence.startsWith('An _______')) {
+                question.sentence = question.sentence.replace('An _______', 'A/An _______');
+            } else {
+                question.sentence = question.sentence.replace(articleRegex, replacement);
+            }
+        });
+        return bank;
+    }
+
+    // Initialize Data processing
+    preprocessQuestions();
+    
+    // Run the blank creation script
+    questionBank = createBlanks(questionBank);
+    
+    // Then run the article correction script
+    questionBank = correctIndefiniteArticles(questionBank);
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const endScreen = document.getElementById('end-screen');
+    const questionCounter = document.getElementById('question-counter');
+    const scoreCounter = document.getElementById('score-counter');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackContainer = document.getElementById('feedback-container');
+    const nextBtn = document.getElementById('next-btn');
+    const finalScore = document.getElementById('final-score');
+    const endComment = document.getElementById('end-comment');
+    const restartBtn = document.getElementById('restart-btn');
+    const returnBtn = document.getElementById('return-btn');
+    const revisionContainer = document.getElementById('revision-container');
+    const revisionList = document.getElementById('revision-list');
+
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let questionsToAttempt = 0;
+    let answeredIncorrectly = false;
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function startGame(num) {
+        questionsToAttempt = Math.min(num, questionBank.length);
+        score = 0;
+        currentQuestionIndex = 0;
+        const shuffledBank = shuffleArray([...questionBank]);
+        currentQuestions = shuffledBank.slice(0, questionsToAttempt);
+
+        revisionContainer.style.display = 'none';
+        startScreen.style.display = 'none';
+        endScreen.style.display = 'none';
+        quizScreen.style.display = 'block';
+
+        displayQuestion();
+    }
+
+    function displayQuestion() {
+        answeredIncorrectly = false;
+        feedbackContainer.textContent = '';
+        nextBtn.style.display = 'none';
+        nextBtn.textContent = "Next Question"; // Reset default text
+        const question = currentQuestions[currentQuestionIndex];
+
+        questionCounter.textContent = `Question: ${currentQuestionIndex + 1} / ${questionsToAttempt}`;
+        scoreCounter.textContent = `Score: ${score}`;
+
+        const blankSpan = `<span class="blank"></span>`;
+        const sentence = question.sentence.replace('_______', blankSpan);
+        questionText.innerHTML = sentence;
+
+        // Check if the blank is at the start of the sentence
+        const cleanSentence = question.sentence.trim().replace(/^['"“]+/, '');
+        const isStartOfSentence = cleanSentence.startsWith('_______') || cleanSentence.startsWith('A/An _______');
+
+        const correctOption = question;
+        const distractors = getDistractors(correctOption);
+
+        const options = shuffleArray([correctOption, ...distractors]);
+
+        optionsContainer.innerHTML = '';
+        options.forEach(option => {
+            const button = document.createElement('button');
+            
+            // If the blank is at the start of the sentence, capitalize the first letter of ALL options
+            let displayWord = option.word;
+            if (isStartOfSentence) {
+                displayWord = displayWord.charAt(0).toUpperCase() + displayWord.slice(1);
+            }
+
+            button.textContent = displayWord;
+            button.classList.add('option-btn');
+            button.dataset.word = option.word; // Keep original word for checking correctness
+            button.dataset.baseForm = option.baseForm;
+            button.dataset.pos = option.pos;
+            button.dataset.definition = option.definition_ch;
+            button.addEventListener('click', checkAnswer);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function conjugate(base, inflection) {
+        if (!inflection || base === inflection) return base;
+
+        const vowels = "aeiou";
+        const lastChar = base.slice(-1);
+        const secondLastChar = base.slice(-2, -1);
+
+        if (inflection === 's') {
+            if (lastChar === 'y' && !vowels.includes(secondLastChar)) {
+                return base.slice(0, -1) + 'ies';
+            }
+            if (['s', 'x', 'z'].includes(lastChar) || ['sh', 'ch'].includes(base.slice(-2))) {
+                return base + 'es';
+            }
+            return base + 's';
+        }
+        if (inflection === 'd' || inflection === 'ed') {
+            if (lastChar === 'e') {
+                return base + 'd';
+            }
+            if (lastChar === 'y' && !vowels.includes(secondLastChar)) {
+                return base.slice(0, -1) + 'ied';
+            }
+            if (base.length > 1 && !vowels.includes(lastChar) && vowels.includes(secondLastChar) && !['w', 'x', 'y'].includes(lastChar)) {
+                 const thirdLastChar = base.slice(-3,-2);
+                 if (base.length === 2 || !vowels.includes(thirdLastChar)) {
+                    return base + lastChar + 'ed';
+                 }
+            }
+            return base + 'ed';
+        }
+        if (inflection === 'ing') {
+             if (base.endsWith('ie')) {
+                return base.slice(0, -2) + 'ying';
+            }
+            if (lastChar === 'e' && !base.endsWith('ee')) {
+                return base.slice(0, -1) + 'ing';
+            }
+            if (base.length > 1 && !vowels.includes(lastChar) && vowels.includes(secondLastChar) && !['w', 'x', 'y'].includes(lastChar)) {
+                const thirdLastChar = base.slice(-3,-2);
+                if (base.length === 2 || !vowels.includes(thirdLastChar)) {
+                   return base + lastChar + 'ing';
+                }
+            }
+            return base + 'ing';
+        }
+
+        return base;
+    }
+
+    function getDistractors(correctOption) {
+        const distractors = [];
+        const usedBaseForms = new Set([correctOption.baseForm]);
+        let inflection = '';
+
+        // Determine inflection based on the difference between the word in sentence and base form
+        if (correctOption.word !== correctOption.baseForm) {
+            if (correctOption.pos.includes('v') || correctOption.pos.includes('n')) {
+                if (correctOption.word.endsWith('s') && !correctOption.word.endsWith('ss')) inflection = 's';
+                else if (correctOption.word.endsWith('ed')) inflection = 'ed';
+                else if (correctOption.word.endsWith('d') && !correctOption.baseForm.endsWith('d')) inflection = 'd';
+                else if (correctOption.word.endsWith('ing')) inflection = 'ing';
+            }
+        }
+
+        // Get all valid candidates (same POS, different base form)
+        // We filter to ensure we get words with matching POS (e.g., both are 'v' or both are 'n')
+        let candidates = shuffleArray(questionBank.filter(q => q.pos === correctOption.pos && q.baseForm !== correctOption.baseForm));
+        
+        // Attempt to find candidates with different starting letters
+        const correctFirstChar = correctOption.word.charAt(0).toLowerCase();
+        const usedFirstChars = new Set([correctFirstChar]);
+
+        // First pass: Try to find unique starting letters
+        for (const candidate of candidates) {
+            if (distractors.length >= 3) break;
+            
+            const candidateFirstChar = candidate.baseForm.charAt(0).toLowerCase();
+            
+            if (!usedBaseForms.has(candidate.baseForm) && !usedFirstChars.has(candidateFirstChar)) {
+                const distractorBaseForm = candidate.baseForm;
+                const conjugatedWord = conjugate(distractorBaseForm, inflection);
+
+                distractors.push({
+                    word: conjugatedWord,
+                    baseForm: distractorBaseForm,
+                    pos: candidate.pos,
+                    definition_ch: candidate.definition_ch
+                });
+                usedBaseForms.add(distractorBaseForm);
+                usedFirstChars.add(candidateFirstChar);
+            }
+        }
+
+        // Second pass: Fill remaining slots if we couldn't find enough unique starting letters
+        if (distractors.length < 3) {
+            for (const candidate of candidates) {
+                if (distractors.length >= 3) break;
+                if (!usedBaseForms.has(candidate.baseForm)) {
+                    const distractorBaseForm = candidate.baseForm;
+                    const conjugatedWord = conjugate(distractorBaseForm, inflection);
+
+                    distractors.push({
+                        word: conjugatedWord,
+                        baseForm: distractorBaseForm,
+                        pos: candidate.pos,
+                        definition_ch: candidate.definition_ch
+                    });
+                    usedBaseForms.add(distractorBaseForm);
+                }
+            }
+        }
+
+        return distractors;
+    }
+
+    function checkAnswer(e) {
+        const selectedButton = e.target;
+        const selectedWord = selectedButton.dataset.word;
+        const correctWord = currentQuestions[currentQuestionIndex].word;
+
+        const baseForm = selectedButton.dataset.baseForm;
+        const pos = selectedButton.dataset.pos;
+        const definition = selectedButton.dataset.definition;
+        feedbackContainer.textContent = `${baseForm}: (${pos}) ${definition}`;
+
+        if (selectedWord === correctWord) {
+            selectedButton.classList.add('correct');
+            if (!answeredIncorrectly) {
+                score++;
+                scoreCounter.textContent = `Score: ${score}`;
+            }
+            disableOptions();
+            
+            // Change button text if it's the last question
+            if (currentQuestionIndex === questionsToAttempt - 1) {
+                nextBtn.textContent = "Finish Quiz";
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            nextBtn.style.display = 'inline-block';
+        } else {
+            selectedButton.classList.add('incorrect');
+            selectedButton.disabled = true;
+            answeredIncorrectly = true;
+        }
+    }
+
+    function disableOptions() {
+        Array.from(optionsContainer.children).forEach(button => {
+            button.disabled = true;
+        });
+    }
+
+    function handleNextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questionsToAttempt) {
+            displayQuestion();
+        } else {
+            endGame();
+        }
+    }
+
+    function endGame() {
+        quizScreen.style.display = 'none';
+        endScreen.style.display = 'block';
+
+        finalScore.textContent = `${score} / ${questionsToAttempt}`;
+        const percentage = (score / questionsToAttempt) * 100;
+
+        let comment = '';
+        if (percentage === 100) {
+            comment = "Flawless! You've mastered these words. Well done!";
+        } else if (percentage >= 80) {
+            comment = "Excellent work! You have a strong command of these words.";
+        } else if (percentage >= 60) {
+            comment = "Good job! A little more revision will make you an expert.";
+        } else if (percentage >= 40) {
+            comment = "Solid effort. Keep practicing to get more familiar with the words.";
+        } else {
+            comment = "A good start. Do some revision and try again to boost your score!";
+        }
+        endComment.textContent = comment;
+
+        displayRevisionList();
+    }
+
+    function displayRevisionList() {
+        revisionContainer.style.display = 'block';
+        revisionList.innerHTML = '';
+
+        currentQuestions.forEach(question => {
+            const item = document.createElement('div');
+            item.classList.add('revision-item');
+
+            let displayWord = question.word;
+            if (question.sentence.startsWith('_______') || question.sentence.startsWith('A/An _______')) {
+                displayWord = displayWord.charAt(0).toUpperCase() + displayWord.slice(1);
+            }
+
+            const fullSentence = question.sentence.replace('_______', `<strong>${displayWord}</strong>`);
+
+            item.innerHTML = `
+                <p class="word-info">${question.baseForm} <span>(${question.pos}) ${question.definition_ch}</span></p>
+                <p class="sentence-info">${fullSentence}</p>
+            `;
+            revisionList.appendChild(item);
+        });
+    }
+
+    function resetToTitle() {
+        endScreen.style.display = 'none';
+        quizScreen.style.display = 'none';
+        startScreen.style.display = 'block';
+    }
+
+    nextBtn.addEventListener('click', handleNextQuestion);
+    restartBtn.addEventListener('click', resetToTitle);
+    returnBtn.addEventListener('click', resetToTitle);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        startScreen.style.display = 'block';
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    });
+
+</script>
+
+
+
+</body></html>
